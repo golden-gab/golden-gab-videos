@@ -13,6 +13,8 @@ import { Composition, Folder } from "remotion";
 import { videoFormat } from "../../config/video";
 import { getEpisodeDurationFrames } from "../../scenes";
 import type { SeriesDefinition } from "../types";
+import { algorithmeEpisode } from "./episodes/algorithme-reseaux-sociaux/data/episode";
+import { TechSansJargonAlgorithmeVideo } from "./episodes/algorithme-reseaux-sociaux/videos/tech-sans-jargon-algorithme-reseaux-sociaux";
 import { cacheEpisode } from "./episodes/cache/data/episode";
 import { designSystemEpisode } from "./episodes/design-system-vs-system-design/data/episode";
 import { TechSansJargonDesignSystemVideo } from "./episodes/design-system-vs-system-design/videos/tech-sans-jargon-design-system-vs-system-design";
@@ -45,6 +47,8 @@ const designSystemDurationInFrames = getEpisodeDurationFrames(designSystemEpisod
 const nomDeDomaineDurationInFrames = getEpisodeDurationFrames(nomDeDomaineEpisode, videoFormat.fps);
 
 const phishingDurationInFrames = getEpisodeDurationFrames(phishingEpisode, videoFormat.fps);
+
+const algorithmeDurationInFrames = getEpisodeDurationFrames(algorithmeEpisode, videoFormat.fps);
 
 const TechSansJargonFolder: React.FC = () => {
   return (
@@ -93,6 +97,14 @@ const TechSansJargonFolder: React.FC = () => {
         id="tech-sans-jargon-phishing"
         component={TechSansJargonPhishingVideo}
         durationInFrames={phishingDurationInFrames}
+        fps={videoFormat.fps}
+        width={videoFormat.width}
+        height={videoFormat.height}
+      />
+      <Composition
+        id="tech-sans-jargon-algorithme-reseaux-sociaux"
+        component={TechSansJargonAlgorithmeVideo}
+        durationInFrames={algorithmeDurationInFrames}
         fps={videoFormat.fps}
         width={videoFormat.width}
         height={videoFormat.height}
